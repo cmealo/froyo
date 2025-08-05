@@ -26,3 +26,23 @@ function describeInputList() {
 // Run both functions
 describeInputCount();
 describeInputList();
+
+// Count each flavor
+function trackFlavorCounts(userInputArray) {
+  const flavorCounts = {};
+
+  for (let i = 0; i < userInputArray.length; i++) {
+    const flavor = userInputArray[i].trim();
+    if (flavorCounts[flavor]) {
+      flavorCounts[flavor] += 1;
+    } else {
+      flavorCounts[flavor] = 1;
+    }
+  }
+
+  return flavorCounts;
+}
+
+// 4. Get the result and log it
+const result = trackFlavorCounts(userInputArray);
+console.log(result);
